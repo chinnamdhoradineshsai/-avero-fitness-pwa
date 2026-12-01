@@ -1,0 +1,64 @@
+/* ==========================================================================
+   AVERO — Scroll-Triggered 3D Section & Card Flip Reveals
+   ========================================================================== */
+
+.app-main,
+.landing-shell {
+  overflow-x: clip;
+  perspective: 1350px;
+}
+
+/* Section & Card 3D Reveal State */
+.scroll-flip-reveal--section {
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  opacity: 0.14;
+  transform: perspective(1350px) rotateX(-11deg) rotateY(-4deg) translateY(18px) scale(0.985);
+  transition:
+    transform 580ms cubic-bezier(0.22, 1, 0.36, 1) var(--scroll-stagger-delay, 0ms),
+    opacity 440ms ease var(--scroll-stagger-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.scroll-flip-reveal--section.is-revealed {
+  opacity: 1;
+  transform: perspective(1350px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1);
+}
+
+/* Exercise Flip Cards animate cleanly via inner reveal wrapper so child 180deg flip never flattens */
+.scroll-flip-reveal--card .ex-flip-card__reveal {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  opacity: 0.12;
+  transform: rotateY(-24deg) rotateX(6deg) translateY(20px) scale(0.96);
+  transition:
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--scroll-stagger-delay, 0ms),
+    opacity 460ms ease var(--scroll-stagger-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.scroll-flip-reveal--card.is-revealed .ex-flip-card__reveal {
+  opacity: 1;
+  transform: rotateY(0deg) rotateX(0deg) translateY(0) scale(1);
+}
+
+/* Reduced Motion / Animation-Off Alternative */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-flip-reveal--section,
+  .scroll-flip-reveal--card .ex-flip-card__reveal {
+    transform: none !important;
+    transition: opacity 150ms ease !important;
+    opacity: 1 !important;
+    will-change: auto;
+  }
+}
+
+body.avero-animations-off .scroll-flip-reveal--section,
+body.avero-animations-off .scroll-flip-reveal--card .ex-flip-card__reveal {
+  transform: none !important;
+  transition: opacity 150ms ease !important;
+  opacity: 1 !important;
+  will-change: auto;
+}

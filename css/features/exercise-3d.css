@@ -1,0 +1,83 @@
+/* ==========================================================================
+   AVERO — 3D Humanoid Model & Support Stage Styles
+   ========================================================================== */
+
+.ex-3d-thumb-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.ex-3d-support-chip {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: rgba(18, 20, 18, 0.88);
+  border: 1px solid rgba(245, 245, 240, 0.22);
+  color: #f4f7f2;
+  font-size: 0.65rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.ex-demo__support-pill {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: rgba(18, 20, 18, 0.88);
+  border: 1px solid rgba(245, 245, 240, 0.24);
+  color: #f4f7f2;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  pointer-events: none;
+}
+
+.option-grid--three {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .option-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.character-preview-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  margin-top: var(--space-2);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-strong);
+}
+
+@media (min-width: 520px) {
+  .character-preview-card {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.character-preview-card .ex-3d-thumb-canvas {
+  width: 152px;
+  height: 112px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(183, 242, 59, 0.35);
+}
+
+.personalisation-panel {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+}

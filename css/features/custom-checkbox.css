@@ -1,0 +1,108 @@
+/* ==========================================================================
+   AVERO — Custom Interactive SVG Checkboxes
+   ========================================================================== */
+
+.avero-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 0.25rem 0.35rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  user-select: none;
+  color: var(--color-text-primary);
+}
+
+.avero-checkbox--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.avero-checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  cursor: inherit;
+}
+
+.avero-checkbox__box {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-bg-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast),
+    transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.avero-checkbox:hover .avero-checkbox__box {
+  border-color: var(--color-accent);
+  transform: scale(1.04);
+}
+
+.avero-checkbox__input:focus-visible + .avero-checkbox__box {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.avero-checkbox__input:checked + .avero-checkbox__box {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-subtle);
+  animation: averoCheckPop 0.22s ease-out;
+}
+
+.avero-checkbox__check {
+  width: 16px;
+  height: 16px;
+  color: var(--color-accent-contrast);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.avero-checkbox__input:checked + .avero-checkbox__box .avero-checkbox__check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.avero-checkbox__label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+}
+
+/* Minimal checkbox style variant */
+body.avero-minimal-checkboxes .avero-checkbox__box,
+.avero-checkbox--minimal .avero-checkbox__box {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+body.avero-animations-off .avero-checkbox__input:checked + .avero-checkbox__box,
+body.avero-animations-off .avero-checkbox__box,
+body.avero-animations-off .avero-checkbox__check {
+  animation: none;
+  transition: none;
+}
+
+@keyframes averoCheckPop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

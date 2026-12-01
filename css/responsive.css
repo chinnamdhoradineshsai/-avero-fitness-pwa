@@ -1,0 +1,181 @@
+/* ==========================================================================
+   AVERO — Mobile-First Responsive Layout Rules
+   Tested across 360px, 390px, 768px, 1024px, and 1440px viewports.
+   ========================================================================== */
+
+/* Small tablets & larger phones (>= 640px) */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+
+  .form-row {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .option-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablets (>= 768px) */
+@media (min-width: 768px) {
+  h1 {
+    font-size: calc(var(--text-3xl) * var(--heading-scale, 1));
+  }
+
+  .card-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .card-grid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .grid-12 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .col-span-4,
+  .col-span-5,
+  .col-span-6 {
+    grid-column: span 3;
+  }
+
+  .col-span-7,
+  .col-span-8,
+  .col-span-12 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Laptops & Desktops (>= 1024px): Switch to Sidebar Shell */
+@media (min-width: 1024px) {
+  .app-shell {
+    flex-direction: row;
+  }
+
+  .mobile-header,
+  .bottom-nav {
+    display: none;
+  }
+
+  .app-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background-color: var(--color-nav-bg, var(--color-bg-secondary));
+    border-right: 1px solid var(--color-border);
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .more-drawer-backdrop {
+    display: none !important;
+  }
+
+  .sidebar-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .sidebar-nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .sidebar-nav__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    transition: background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .sidebar-nav__link:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-hover);
+  }
+
+  .sidebar-nav__link[aria-current="page"] {
+    color: var(--color-accent-hover);
+    background-color: var(--color-accent-subtle);
+  }
+
+  .sidebar-footer {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-4);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .app-main {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-12);
+  }
+
+  .card-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .col-span-4 {
+    grid-column: span 4;
+  }
+
+  .col-span-5 {
+    grid-column: span 5;
+  }
+
+  .col-span-6 {
+    grid-column: span 6;
+  }
+
+  .col-span-7 {
+    grid-column: span 7;
+  }
+
+  .col-span-8 {
+    grid-column: span 8;
+  }
+
+  .col-span-12 {
+    grid-column: 1 / -1;
+  }
+
+  .toast-region {
+    left: auto;
+    right: var(--space-6);
+    bottom: var(--space-6);
+    align-items: flex-end;
+  }
+}
+
+/* Large Desktops (>= 1280px) */
+@media (min-width: 1280px) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+}

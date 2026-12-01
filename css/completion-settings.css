@@ -1,0 +1,55 @@
+/* ==========================================================================
+   AVERO — Completion Experience Settings Styles
+   ========================================================================== */
+
+.sound-preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sound-preset-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.sound-preset-row--selected {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-subtle);
+}
+
+.sound-preset-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.event-sound-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.event-sound-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.event-sound-row__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.event-sound-row__controls .form-control {
+  flex: 1;
+}
+

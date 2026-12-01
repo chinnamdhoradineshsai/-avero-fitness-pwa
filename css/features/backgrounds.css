@@ -1,0 +1,93 @@
+/* ==========================================================================
+   AVERO — Custom App & Page Background System
+   ========================================================================== */
+
+.avero-bg-layer,
+.avero-bg-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.avero-bg-layer {
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  transition: opacity var(--transition-base), filter var(--transition-base);
+}
+
+.avero-bg-overlay {
+  z-index: 0;
+  background-color: transparent;
+  transition: background-color var(--transition-base);
+}
+
+.app-shell,
+.auth-overlay,
+#onboarding-root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep cards and navigation clearly legible when custom backgrounds are active */
+body.avero-has-bg .app-shell,
+body.avero-has-bg #app-shell {
+  background-color: transparent;
+}
+
+body.avero-has-bg .card,
+body.avero-has-bg .app-sidebar,
+body.avero-has-bg .bottom-nav,
+body.avero-has-bg .mobile-header {
+  backdrop-filter: blur(10px);
+}
+
+.bg-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.bg-gallery-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.bg-gallery-card[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-subtle);
+}
+
+.bg-gallery-card__thumb {
+  width: 100%;
+  height: 76px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.bg-gallery-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bg-gallery-card__title {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+}

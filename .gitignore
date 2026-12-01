@@ -1,0 +1,8 @@
+# Local environment / credential overrides
+js/config/supabaseConfig.local.js
+.env
+.env.local
+node_modules/
+dist/
+.DS_Store
+

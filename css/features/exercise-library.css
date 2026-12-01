@@ -1,0 +1,40 @@
+/* ==========================================================================
+   AVERO — Exercise Library, Detail Page & Stretching Styles
+   ========================================================================== */
+
+.group-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.library-card-meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tutorial-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.stretch-timing-tabs {
+  margin-bottom: var(--space-4);
+}
+
+.ex-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 980px) {
+  .ex-detail-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}

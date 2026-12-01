@@ -1,0 +1,16 @@
+{
+  "name": "avero-fitness-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AVERO by RaynTech — Privacy-first adaptive fitness and mobility PWA with Supabase + Google OAuth sync.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node tools/build-static.mjs",
+    "start": "node server.js",
+    "test": "node tests/run-audit.mjs"
+  }
+}

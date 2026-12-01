@@ -1,0 +1,41 @@
+/* ==========================================================================
+   AVERO — Subtle Animations & Motion Transitions
+   Respects prefers-reduced-motion via reset.css.
+   ========================================================================== */
+
+@keyframes avero-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-main > *,
+.onboarding-card,
+.toast {
+  animation: avero-fade-in var(--transition-base) both;
+}
+
+@keyframes avero-badge-unlock {
+  0% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.14);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.achievement-card--just-unlocked {
+  animation: avero-badge-unlock 0.8s ease-out both;
+}
+

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img" aria-label="AVERO Logo">
+  <rect width="192" height="192" rx="40" fill="#171917"/>
+  <rect x="6" y="6" width="180" height="180" rx="34" fill="#171917" stroke="#b7f23b" stroke-opacity="0.45" stroke-width="3"/>
+  <path d="M96 40L48 144h22l11-26h30l11 26h22L96 40zm-8 60l8-20 8 20H88z" fill="#b7f23b"/>
+  <circle cx="96" cy="40" r="7" fill="#d2ff65"/>
+</svg>

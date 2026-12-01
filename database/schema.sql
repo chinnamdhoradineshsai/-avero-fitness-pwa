@@ -1,0 +1,40 @@
+-- ============================================================================
+-- AVERO — Consolidated Database Schema Reference
+-- Note: For production deployments, execute the numbered files in
+-- database/migrations/ followed by database/functions/ and database/policies/
+-- in the exact order documented in database/README.md.
+-- ============================================================================
+-- Tables managed by AVERO:
+--   1.  public.user_profiles                (001, 019, 028, 031, 033_add_gender_age_and_character_prefs.sql)
+--   2.  public.user_preferences             (002, 005, 008, 009, 012, 017, 019, 022, 032, 033, 034)
+--   3.  public.workout_history              (003, 007_add_workout_details_and_achievements.sql)
+--   4.  public.saved_exercise_preferences   (004_create_saved_exercise_preferences.sql)
+--   5.  public.walking_logs                 (006_create_walking_logs.sql)
+--   6.  public.user_achievements            (007_add_workout_details_and_achievements.sql)
+--   7.  public.calendar_schedule_overrides  (010_create_calendar_schedule_overrides.sql)
+--   8.  public.user_favorite_exercises      (011_create_favorite_exercises.sql)
+--   9.  public.music_shortcuts              (013_create_music_shortcuts.sql)
+--   10. public.energy_checkins              (014_create_energy_checkins.sql)
+--   11. public.custom_routines              (015_create_custom_routines.sql)
+--   12. public.workout_journal              (016_create_workout_journal.sql)
+--   13. public.exercise_performance_logs    (018_create_exercise_performance_logs.sql)
+--   14. public.nutrition_preferences         (021_stage13_walking_and_nutrition.sql)
+--   15. public.food_journal_entries          (021_stage13_walking_and_nutrition.sql)
+--   16. public.hydration_logs                (021_stage13_walking_and_nutrition.sql)
+--   17. public.exercise_categories           (023_create_exercise_categories.sql — read-only catalog)
+--   18. public.exercise_catalog              (024_create_exercise_catalog.sql — read-only catalog)
+--   19. public.exercise_videos               (025_create_exercise_videos.sql — read-only catalog)
+--   20. public.user_workout_plans            (026_create_user_workout_plans.sql)
+--   21. public.workout_plan_items            (027_create_workout_plan_items.sql)
+--   22. public.experience_reviews            (028_create_experience_reviews.sql)
+--   23. public.plan_review_history           (029_create_plan_review_history.sql)
+--   24. public.saved_exercise_alternatives   (030_create_saved_exercise_alternatives.sql)
+--   25. public.daily_exercise_completions    (035_create_daily_exercise_completions.sql)
+-- Note: 020_extend_duration_and_walking_target.sql extends duration caps up to 300 min (5 hrs).
+-- Note: 028_create_experience_reviews.sql also extends profile & personalization columns.
+-- Functions & Triggers:
+--   - public.set_updated_at()              (functions/updated_at_trigger.sql)
+-- Security Policies:
+--   - Strict auth.uid() = user_id RLS      (policies/rls_policies.sql)
+-- ============================================================================
+

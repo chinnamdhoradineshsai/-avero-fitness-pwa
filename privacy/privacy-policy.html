@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0f17" />
+    <meta
+      name="description"
+      content="AVERO Privacy Policy and Safety Guidance — RaynTech."
+    />
+    <title>AVERO — Privacy Policy &amp; Safety</title>
+
+    <link rel="icon" href="../assets/icons/icon-192.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/animations.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#policy-main">Skip to main content</a>
+
+    <div class="policy-shell">
+      <header class="policy-header">
+        <div class="container policy-header__inner">
+          <a class="brand" href="../index.html#home" aria-label="Return to AVERO">
+            <img
+              class="brand-mark"
+              src="../assets/icons/icon-192.svg"
+              alt=""
+              width="32"
+              height="32"
+            />
+            <span class="brand-text">
+              <span class="brand-name">AVERO</span>
+              <span class="brand-tagline">Move Better. Grow Stronger.</span>
+            </span>
+          </a>
+
+          <nav aria-label="Policy Navigation" class="btn-group">
+            <a class="btn btn--ghost btn--sm" href="./terms-of-service.html">Terms of Service</a>
+            <a class="btn btn--secondary btn--sm" href="../index.html#home">Back to App</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="policy-main" class="app-main container" tabindex="-1">
+        <section class="page-header">
+          <span class="page-eyebrow">RaynTech Privacy &amp; Safety</span>
+          <h1>AVERO Privacy Policy</h1>
+          <p class="page-subtitle">
+            AVERO is designed around minimal data collection, local-first storage, optional user-controlled cloud synchronization, and healthy physical movement.
+          </p>
+        </section>
+
+        <section class="card-grid card-grid--two" aria-label="Privacy policy sections">
+          <article class="card">
+            <h2 class="card-title">1. Information AVERO Stores</h2>
+            <p>
+              AVERO stores only the details you actively choose to enter: your preferred name, experience level, activity focus areas, training mode (Home/Gym), equipment preference, safety acknowledgement, plan duration and availability, walking step goal and walking logs, nutrition diet preferences/allergies, optional workout &amp; food journals, optional hydration logs, set/rep performance entries, reminder preferences, custom routines, saved music/YouTube links, and browser-stored theme/custom images.
+            </p>
+            <p>
+              AVERO does not collect date of birth, phone numbers, home addresses, body weight, BMI, or medical diagnoses, and does not sell data or serve behavioral advertising.
+            </p>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">2. Why Profile Information Is Needed</h2>
+            <p>
+              Your preferred name personalizes your dashboard greeting. Experience level, equipment access, daily availability, and walking preferences are used solely to filter compatible exercises and structure your weekly schedule.
+            </p>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">3. How Supabase Authentication Works</h2>
+            <p>
+              Signing in with Google via Supabase is optional. When you choose to sign in, Google OAuth verifies your identity through Supabase Authentication so your AVERO records belong strictly to your authenticated user ID (<code>auth.uid()</code>).
+            </p>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">4. How User Data Is Stored</h2>
+            <p>
+              By default, AVERO saves data locally in your browser via <code>localStorage</code>. When signed in with Supabase, your records are synchronized to PostgreSQL tables protected by Row Level Security (RLS), restricting access exclusively to your signed-in account.
+            </p>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">5. How Workout &amp; Walking History Is Used</h2>
+            <p>
+              Workout sessions and manual step logs are used exclusively to display your own history, weekly and monthly charts, activity calendar, and consistency milestones. AVERO does not sell user data or serve behavioral advertising.
+            </p>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">6. How YouTube Links Work</h2>
+            <p>
+              Exercise demonstration links and embedded YouTube players require an internet connection. Opening YouTube search links or playing embedded YouTube videos connects directly to YouTube under YouTube's own privacy terms.
+            </p>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">7. External Services, Notifications &amp; Devices</h2>
+            <p>
+              Local uploaded images stay exclusively inside your browser's private IndexedDB storage and are not automatically uploaded to cloud storage. In-app reminders and optional browser notifications run only when permitted by you. Optional fitness device or hardware checks require explicit opt-in and only read data when supported native hardware APIs exist. External requests occur only with Supabase (when signed in) and YouTube/Spotify links you choose to open.
+            </p>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">8. Exporting Your Information</h2>
+            <p>
+              You can export a full versioned JSON copy of your profile, preferences, workout history, walking logs, achievements, workout journal, and nutrition/hydration entries anytime from <strong>Backup &amp; Restore</strong> (<code>#backup</code>) or <strong>Settings</strong>.
+            </p>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">9. Deleting Your Information</h2>
+            <p>
+              You can clear local device storage and delete your synced application table records across all user tables from <strong>Backup &amp; Restore</strong> after explicit confirmation. Removing the underlying Supabase authentication identity (<code>auth.users</code>) requires a server-side administrative function configured by the application operator.
+            </p>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">10. Contact RaynTech — Operator Notice &amp; Pre-Launch Legal Review</h2>
+            <p>
+              Replace the placeholders below with verified operator contact details and complete qualified legal privacy review prior to public commercial launch:
+            </p>
+            <p>
+              <strong>Company:</strong> RaynTech<br />
+              <strong>Contact Email:</strong> [INSERT CONTACT EMAIL]<br />
+              <strong>Postal Address:</strong> [INSERT COMPANY POSTAL ADDRESS]
+            </p>
+          </article>
+        </section>
+
+        <aside class="notice-banner" aria-label="Safety guidance">
+          <h2 class="notice-title">Exercise Safety Guidance</h2>
+          <p class="notice-text">
+            AVERO does not provide medical advice or injury assessment. Stop exercising immediately if you experience pain, dizziness, or feel unwell, and consult a qualified healthcare professional if you have an injury or medical concern.
+          </p>
+        </aside>
+      </main>
+
+      <footer class="policy-footer">
+        <div class="container policy-footer__inner">
+          <p>&copy; 2026 RaynTech &middot; AVERO Platform</p>
+          <div class="btn-group">
+            <a class="btn btn--ghost btn--sm" href="../index.html#home">Home</a>
+            <a class="btn btn--ghost btn--sm" href="../index.html#backup">Backup &amp; Account</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
