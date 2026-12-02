@@ -1,11 +1,11 @@
 /**
- * AVERO — Navigation Component (Desktop Sidebar + Mobile Bottom Bar + More Drawer)
+ * AVERO — Navigation Component (Top Bar + Left-Side Slide Drawer + Mobile Quick Tabs)
  * By RaynTech
  */
 
 import { APP_CONFIG } from "../config/app.config.js";
-import { getUserProfile } from "../services/profile.service.js";
 import { getStoredImage, IMAGE_SLOTS } from "../services/image-storage.service.js";
+import { getUserProfile } from "../services/profile.service.js";
 import { clearElement, createElement, qs, qsa } from "../utils/dom.js";
 import { getInitials } from "../utils/helpers.js";
 
@@ -17,41 +17,64 @@ const NAV_ICONS = {
   nutrition: "M12 20c4-4 7-8 7-12a7 7 0 0 0-14 0c0 4 3 8 7 12zm0-12v8",
   progress: "M4 19h16M7 16v-5M12 16V8M17 16v-8",
   profile: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9a7 7 0 0 1 14 0",
-  more: "M4 6h16M4 12h16M4 18h16",
   library: "M4 5h6v14H4zM14 5h6v14h-6z",
+  stretching: "M12 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-6 7h12m-9 0l-2 9m8-9l2 9",
+  recovery: "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",
+  builder: "M12 5v14M5 12h14",
+  journal: "M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 4h6m-6 4h6m-6 4h4",
+  history: "M12 8v5l3 2M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5M3.5 4v4.5H8",
   appearance: "M12 3a9 9 0 1 0 0 18 2 2 0 0 0 2-2v-1a2 2 0 0 1 2-2h1a4 4 0 0 0 4-4c0-5-4-9-9-9z",
+  "completion-settings": "M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.2l5-.7z",
   settings: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
   backup: "M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2",
-  stretching: "M5 12h14M12 5v14",
-  builder: "M12 5v14M5 12h14"
+  welcome: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-11v6m0-9h.01",
+  privacy: "M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z",
+  terms: "M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5h4m-4 4h6m-6 4h4"
 };
 
-const MOBILE_PRIMARY_IDS = ["home", "workouts", "nutrition", "progress"];
+const MOBILE_PRIMARY_IDS = ["home", "workouts", "activity", "nutrition", "progress"];
 
-const MORE_DRAWER_ROUTES = [
-  { id: "edit-plan", label: "Edit Workout Plan", hash: "#edit-plan" },
-  { id: "activity", label: "Activity & Steps", hash: "#activity" },
-  { id: "profile", label: "Profile & Preferences", hash: "#profile" },
-  { id: "appearance", label: "Theme & Appearance", hash: "#appearance" },
-  { id: "library", label: "Exercise Library", hash: "#library" },
-  { id: "stretching", label: "Stretching & Mobility", hash: "#stretching" },
-  { id: "recovery", label: "Recovery Centre", hash: "#recovery" },
-  { id: "builder", label: "Custom Builder", hash: "#builder" },
-  { id: "journal", label: "Journal & Reviews", hash: "#journal" },
-  { id: "history", label: "Workout History", hash: "#history" },
-  { id: "settings", label: "Settings & Reminders", hash: "#settings" },
-  { id: "backup", label: "Backup & Export", hash: "#backup" }
+const DRAWER_SECTIONS = [
+  {
+    title: "Main",
+    items: [
+      { id: "home", label: "Home", hash: "#home" },
+      { id: "workouts", label: "Workouts", hash: "#workouts" },
+      { id: "edit-plan", label: "Edit Workout Plan", hash: "#edit-plan" },
+      { id: "activity", label: "Activity & Steps", hash: "#activity" },
+      { id: "nutrition", label: "Nutrition", hash: "#nutrition" },
+      { id: "progress", label: "Progress", hash: "#progress" }
+    ]
+  },
+  {
+    title: "Training & Wellness",
+    items: [
+      { id: "library", label: "Exercise Library", hash: "#library" },
+      { id: "stretching", label: "Stretching & Mobility", hash: "#stretching" },
+      { id: "recovery", label: "Recovery Centre", hash: "#recovery" },
+      { id: "builder", label: "Custom Builder", hash: "#builder" },
+      { id: "journal", label: "Journal & Reviews", hash: "#journal" },
+      { id: "history", label: "Workout History", hash: "#history" }
+    ]
+  },
+  {
+    title: "Account & App",
+    items: [
+      { id: "profile", label: "Profile & Preferences", hash: "#profile" },
+      { id: "appearance", label: "Theme & Appearance", hash: "#appearance" },
+      { id: "completion-settings", label: "Completion Experience", hash: "#completion-settings" },
+      { id: "settings", label: "Settings & Reminders", hash: "#settings" },
+      { id: "backup", label: "Backup & Export", hash: "#backup" },
+      { id: "welcome", label: "Overview", hash: "#welcome" },
+      { id: "privacy", label: "Privacy Policy", href: "./privacy/privacy-policy.html" },
+      { id: "terms", label: "Terms of Service", href: "./privacy/terms-of-service.html" }
+    ]
+  }
 ];
 
-let moreDrawerBackdropEl = null;
-let moreDrawerTriggerBtn = null;
-let escHandlerBound = false;
+let controlsBound = false;
+let closeTimerId = null;
 
-/**
- * Create an inline SVG icon for a route.
- * @param {string} iconKey
- * @returns {SVGSVGElement}
- */
 function createNavIcon(iconKey) {
   const svgNS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(svgNS, "svg");
@@ -70,194 +93,225 @@ function createNavIcon(iconKey) {
   return svg;
 }
 
-function buildNavLink(route, linkClass) {
-  return createElement("a", {
-    className: linkClass,
-    attrs: {
-      href: route.hash,
-      "data-route": route.id
-    },
-    children: [
-      createNavIcon(route.id),
-      createElement("span", { text: route.label })
-    ]
-  });
+function lockBackgroundScroll(locked) {
+  if (typeof document === "undefined") return;
+  document.documentElement?.classList?.toggle("nav-drawer-open", locked);
+  document.body?.classList?.toggle("nav-drawer-open", locked);
 }
 
-function closeMoreDrawer() {
-  if (moreDrawerBackdropEl) {
-    moreDrawerBackdropEl.classList.remove("is-open");
-    moreDrawerBackdropEl.setAttribute("aria-hidden", "true");
-  }
-  if (moreDrawerTriggerBtn) {
-    moreDrawerTriggerBtn.setAttribute("aria-expanded", "false");
-  }
+function getDrawerElements() {
+  return {
+    backdrop: qs("#nav-drawer-backdrop"),
+    drawer: qs("#app-drawer"),
+    toggleBtn: qs("#nav-drawer-toggle-btn"),
+    closeBtn: qs("#nav-drawer-close-btn")
+  };
 }
 
-function openMoreDrawer() {
-  if (moreDrawerBackdropEl) {
-    moreDrawerBackdropEl.classList.add("is-open");
-    moreDrawerBackdropEl.setAttribute("aria-hidden", "false");
-  }
-  if (moreDrawerTriggerBtn) {
-    moreDrawerTriggerBtn.setAttribute("aria-expanded", "true");
-  }
-}
-
-function toggleMoreDrawer() {
-  if (moreDrawerBackdropEl?.classList.contains("is-open")) {
-    closeMoreDrawer();
-  } else {
-    openMoreDrawer();
-  }
-}
-
-function ensureMoreDrawer() {
-  const host = qs("#app-shell") || document.body;
-  if (!moreDrawerBackdropEl) {
-    moreDrawerBackdropEl = createElement("div", {
-      className: "more-drawer-backdrop",
-      attrs: { id: "mobile-more-drawer-backdrop", "aria-hidden": "true" }
-    });
-    moreDrawerBackdropEl.addEventListener("click", (event) => {
-      if (event.target === moreDrawerBackdropEl) {
-        closeMoreDrawer();
-      }
-    });
-    host.append(moreDrawerBackdropEl);
-  } else if (!moreDrawerBackdropEl.isConnected) {
-    host.append(moreDrawerBackdropEl);
-  }
-
-  clearElement(moreDrawerBackdropEl);
-
+export function syncDrawerProfileSummary() {
+  const nameEl = qs("#nav-drawer-profile-name");
+  const avatarEl = qs("#nav-drawer-avatar");
   const profile = getUserProfile();
   const displayName = profile?.name || "AVERO Athlete";
 
-  const avatar = createElement("div", {
-    className: "avatar",
-    text: getInitials(displayName),
-    attrs: { "aria-hidden": "true" }
-  });
-
-  getStoredImage(IMAGE_SLOTS.PROFILE_AVATAR).then((imgUrl) => {
-    if (imgUrl && avatar.isConnected) {
-      clearElement(avatar);
-      avatar.append(createElement("img", { attrs: { src: imgUrl, alt: "" } }));
-    }
-  });
-
-  const userCard = createElement("div", {
-    className: "cluster-between card profile-card--themed",
-    children: [
-      createElement("div", {
-        className: "cluster",
-        children: [
-          avatar,
-          createElement("div", {
-            children: [
-              createElement("strong", { text: displayName }),
-              createElement("p", {
-                className: "card-meta",
-                text: `${profile?.experience || "Beginner"} · ${profile?.equipment || "No equipment"}`
-              })
-            ]
-          })
-        ]
-      }),
-      createElement("button", {
-        className: "btn btn--ghost btn--sm",
-        text: "Close",
-        attrs: { type: "button", "aria-label": "Close navigation drawer" },
-        bind: { click: closeMoreDrawer }
-      })
-    ]
-  });
-
-  const drawerList = createElement("ul", { className: "more-drawer__list" });
-  for (const item of MORE_DRAWER_ROUTES) {
-    const link = createElement("a", {
-      className: "more-drawer__link",
-      attrs: {
-        href: item.hash,
-        "data-route": item.id
-      },
-      children: [
-        createNavIcon(item.id),
-        createElement("span", { text: item.label })
-      ],
-      bind: { click: () => closeMoreDrawer() }
-    });
-    drawerList.append(createElement("li", { children: [link] }));
+  if (nameEl) {
+    nameEl.textContent = displayName;
   }
 
-  const logoutBtn = createElement("button", {
-    className: "btn btn--danger btn--block",
-    text: "Log Out",
-    attrs: { type: "button", id: "more-drawer-logout-btn" },
-    bind: {
-      click: () => {
-        closeMoreDrawer();
-        const targetBtn =
-          document.getElementById("mobile-logout-btn") ||
-          document.getElementById("sidebar-logout-btn");
-        if (targetBtn) {
-          targetBtn.click();
-        }
-      }
-    }
-  });
-
-  const drawerPanel = createElement("section", {
-    className: "more-drawer",
-    attrs: {
-      role: "dialog",
-      "aria-modal": "true",
-      "aria-label": "More navigation pages"
-    },
-    children: [
-      createElement("div", { className: "more-drawer__handle", attrs: { "aria-hidden": "true" } }),
-      userCard,
-      drawerList,
-      createElement("div", {
-        className: "mt-space-2",
-        children: [logoutBtn]
-      })
-    ]
-  });
-
-  moreDrawerBackdropEl.append(drawerPanel);
-
-  if (!escHandlerBound && typeof document?.addEventListener === "function") {
-    escHandlerBound = true;
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMoreDrawer();
+  if (avatarEl) {
+    clearElement(avatarEl);
+    avatarEl.textContent = getInitials(displayName);
+    getStoredImage(IMAGE_SLOTS.PROFILE_AVATAR).then((imgUrl) => {
+      if (imgUrl && avatarEl.isConnected) {
+        clearElement(avatarEl);
+        avatarEl.append(createElement("img", { attrs: { src: imgUrl, alt: "" } }));
       }
     });
   }
 }
 
-/**
- * Build a navigation list for either sidebar or mobile bottom bar.
- * @param {"sidebar"|"bottom"} variant
- * @returns {HTMLUListElement}
- */
-function buildNavList(variant) {
-  const listClass =
-    variant === "sidebar" ? "sidebar-nav__list" : "bottom-nav__list";
-  const linkClass =
-    variant === "sidebar" ? "sidebar-nav__link" : "bottom-nav__link";
-
-  const list = createElement("ul", { className: listClass });
-
-  if (variant === "sidebar") {
-    for (const route of APP_CONFIG.routes) {
-      list.append(createElement("li", { children: [buildNavLink(route, linkClass)] }));
-    }
-    return list;
+export function closeNavDrawer({ immediate = false, restoreFocus = false } = {}) {
+  if (closeTimerId !== null && typeof window?.clearTimeout === "function") {
+    window.clearTimeout(closeTimerId);
+    closeTimerId = null;
   }
 
+  lockBackgroundScroll(false);
+
+  const { backdrop, toggleBtn } = getDrawerElements();
+  if (toggleBtn) {
+    toggleBtn.setAttribute("aria-expanded", "false");
+    if (restoreFocus && typeof toggleBtn.focus === "function") {
+      toggleBtn.focus();
+    }
+  }
+
+  if (backdrop) {
+    const activeEl = typeof document !== "undefined" ? document.activeElement : null;
+    if (activeEl && typeof backdrop.contains === "function" && backdrop.contains(activeEl) && typeof activeEl.blur === "function") {
+      activeEl.blur();
+    }
+    backdrop.classList.remove("is-open");
+    backdrop.setAttribute("aria-hidden", "true");
+
+    const animationsDisabled =
+      document.body?.classList?.contains("avero-animations-off") ||
+      (typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    if (immediate || animationsDisabled || typeof window?.setTimeout !== "function") {
+      backdrop.hidden = true;
+    } else {
+      closeTimerId = window.setTimeout(() => {
+        closeTimerId = null;
+        if (backdrop && !backdrop.classList.contains("is-open")) {
+          backdrop.hidden = true;
+        }
+      }, 260);
+    }
+  }
+}
+
+export function openNavDrawer() {
+  if (closeTimerId !== null && typeof window?.clearTimeout === "function") {
+    window.clearTimeout(closeTimerId);
+    closeTimerId = null;
+  }
+
+  const { backdrop, toggleBtn, closeBtn } = getDrawerElements();
+  if (!backdrop) return;
+
+  syncDrawerProfileSummary();
+  backdrop.hidden = false;
+  backdrop.setAttribute("aria-hidden", "false");
+  void backdrop.offsetWidth;
+  backdrop.classList.add("is-open");
+
+  if (toggleBtn) {
+    toggleBtn.setAttribute("aria-expanded", "true");
+  }
+  lockBackgroundScroll(true);
+
+  if (closeBtn && typeof closeBtn.focus === "function") {
+    closeBtn.focus();
+  }
+}
+
+export function toggleNavDrawer() {
+  const { backdrop } = getDrawerElements();
+  if (!backdrop) return;
+  const isOpen = !backdrop.hidden && backdrop.classList.contains("is-open");
+  if (isOpen) {
+    closeNavDrawer({ restoreFocus: true });
+  } else {
+    openNavDrawer();
+  }
+}
+
+function bindDrawerControlsOnce() {
+  if (controlsBound) return;
+  const { backdrop, toggleBtn, closeBtn } = getDrawerElements();
+  if (!backdrop && !toggleBtn && !closeBtn) return;
+  controlsBound = true;
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      toggleNavDrawer();
+    });
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      closeNavDrawer({ restoreFocus: true });
+    });
+  }
+
+  if (backdrop) {
+    backdrop.addEventListener("click", (event) => {
+      if (event.target === backdrop) {
+        closeNavDrawer({ restoreFocus: true });
+      }
+    });
+  }
+
+  const headerBrandLink = qs(".nav-drawer__header .brand");
+  if (headerBrandLink) {
+    headerBrandLink.addEventListener("click", () => {
+      closeNavDrawer({ immediate: true });
+    });
+  }
+
+  if (typeof document?.addEventListener === "function") {
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        const current = getDrawerElements().backdrop;
+        if (current && !current.hidden && current.classList.contains("is-open")) {
+          closeNavDrawer({ restoreFocus: true });
+        }
+      }
+    });
+  }
+}
+
+function buildNavLink(item, linkClass, { closeOnClick = false } = {}) {
+  const attrs = {
+    href: item.hash || item.href || "#home"
+  };
+  if (item.hash) {
+    attrs["data-route"] = item.id;
+  }
+
+  const link = createElement("a", {
+    className: linkClass,
+    attrs,
+    children: [
+      createNavIcon(item.id),
+      createElement("span", { text: item.label })
+    ]
+  });
+
+  if (closeOnClick) {
+    link.addEventListener("click", () => {
+      closeNavDrawer({ immediate: true });
+    });
+  }
+
+  return link;
+}
+
+function buildDrawerNavigation() {
+  const frag = document.createDocumentFragment();
+
+  for (const section of DRAWER_SECTIONS) {
+    const list = createElement("ul", { className: "sidebar-nav__list" });
+    for (const item of section.items) {
+      list.append(
+        createElement("li", {
+          children: [buildNavLink(item, "sidebar-nav__link", { closeOnClick: true })]
+        })
+      );
+    }
+
+    frag.append(
+      createElement("div", {
+        className: "nav-drawer__section",
+        children: [
+          createElement("span", {
+            className: "nav-drawer__section-title",
+            text: section.title
+          }),
+          list
+        ]
+      })
+    );
+  }
+
+  return frag;
+}
+
+function buildBottomNavList() {
+  const list = createElement("ul", { className: "bottom-nav__list" });
   const primaryRoutes = MOBILE_PRIMARY_IDS.map((id) =>
     APP_CONFIG.routes.find((r) => r.id === id)
   ).filter(Boolean);
@@ -265,69 +319,48 @@ function buildNavList(variant) {
   for (const route of primaryRoutes) {
     list.append(
       createElement("li", {
-        children: [buildNavLink(route, linkClass)]
+        children: [buildNavLink(route, "bottom-nav__link")]
       })
     );
   }
 
-  moreDrawerTriggerBtn = createElement("button", {
-    className: "bottom-nav__more-btn",
-    attrs: {
-      type: "button",
-      id: "bottom-nav-more-btn",
-      "aria-haspopup": "dialog",
-      "aria-expanded": "false",
-      "aria-controls": "mobile-more-drawer-backdrop"
-    },
-    children: [
-      createNavIcon("more"),
-      createElement("span", { text: "More" })
-    ],
-    bind: { click: toggleMoreDrawer }
-  });
-
-  list.append(createElement("li", { children: [moreDrawerTriggerBtn] }));
   return list;
 }
 
 /**
- * Render desktop sidebar, mobile 5-tab bottom navigation, and slide-up More drawer.
- * @param {HTMLElement} sidebarNavContainer
+ * Render the left-side navigation drawer items and mobile quick-tab bar.
+ * @param {HTMLElement} drawerNavContainer
  * @param {HTMLElement} bottomNavContainer
  */
-export function renderNavigation(sidebarNavContainer, bottomNavContainer) {
-  if (sidebarNavContainer) {
-    clearElement(sidebarNavContainer);
-    sidebarNavContainer.append(buildNavList("sidebar"));
+export function renderNavigation(drawerNavContainer, bottomNavContainer) {
+  bindDrawerControlsOnce();
+  syncDrawerProfileSummary();
+
+  if (drawerNavContainer) {
+    clearElement(drawerNavContainer);
+    drawerNavContainer.append(buildDrawerNavigation());
   }
+
   if (bottomNavContainer) {
     clearElement(bottomNavContainer);
-    bottomNavContainer.append(buildNavList("bottom"));
-    ensureMoreDrawer();
+    bottomNavContainer.append(buildBottomNavList());
   }
+
+  closeNavDrawer({ immediate: true });
 }
 
 /**
- * Update aria-current state across all navigation containers and drawer.
+ * Update aria-current state across drawer links and mobile bottom tabs.
  * @param {string} activeRouteId
  */
 export function updateActiveNav(activeRouteId) {
-  closeMoreDrawer();
+  closeNavDrawer({ immediate: true });
   const links = qsa("[data-route]");
   for (const link of links) {
     if (link.getAttribute("data-route") === activeRouteId) {
       link.setAttribute("aria-current", "page");
     } else {
       link.removeAttribute("aria-current");
-    }
-  }
-
-  if (moreDrawerTriggerBtn) {
-    const isInMore = MORE_DRAWER_ROUTES.some((item) => item.id === activeRouteId);
-    if (isInMore) {
-      moreDrawerTriggerBtn.setAttribute("aria-current", "page");
-    } else {
-      moreDrawerTriggerBtn.removeAttribute("aria-current");
     }
   }
 }

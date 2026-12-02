@@ -28,6 +28,12 @@
   position: relative;
 }
 
+@media (max-width: 480px) {
+  .ex-flip-card {
+    height: 524px;
+  }
+}
+
 .ex-flip-card .badge {
   font-size: 0.68rem;
   padding: 0.14rem 0.45rem;

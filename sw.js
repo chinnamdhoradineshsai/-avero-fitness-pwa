@@ -9,7 +9,7 @@
  *   and non-GET requests from all Service Worker caches.
  */
 
-const CACHE_VERSION = "v27";
+const CACHE_VERSION = "v28";
 const STATIC_CACHE = `avero-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `avero-runtime-${CACHE_VERSION}`;
 

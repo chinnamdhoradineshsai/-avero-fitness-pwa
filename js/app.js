@@ -5,7 +5,12 @@
 
 import { authService } from "./auth/auth.service.js";
 import { performSafeSignOut } from "./auth/auth.ui.js";
-import { renderNavigation, updateActiveNav } from "./components/navbar.js";
+import {
+  closeNavDrawer,
+  renderNavigation,
+  syncDrawerProfileSummary,
+  updateActiveNav
+} from "./components/navbar.js";
 import { renderLandingExperience } from "./components/landing-view.js";
 import { createErrorBanner, createLoadingState, mountStatusBanner } from "./components/statusBanner.js";
 import { showToast } from "./components/toast.js";
@@ -114,18 +119,20 @@ async function syncHeaderAvatar() {
 
 function syncSidebarAccountLabel() {
   const labelEl = qs("#sidebar-account-label");
-  if (!labelEl) return;
-  const authState = authService.getState();
-  const profile = getUserProfile();
-  if (authState.isAuthenticated && authState.user) {
-    labelEl.textContent = authState.user.email || profile.name || "Signed In";
-    labelEl.setAttribute("title", labelEl.textContent);
-  } else if (profile.name) {
-    labelEl.textContent = `${profile.name} (Local)`;
-    labelEl.setAttribute("title", labelEl.textContent);
-  } else {
-    labelEl.textContent = "Local Session";
+  if (labelEl) {
+    const authState = authService.getState();
+    const profile = getUserProfile();
+    if (authState.isAuthenticated && authState.user) {
+      labelEl.textContent = authState.user.email || profile.name || "Signed In";
+      labelEl.setAttribute("title", labelEl.textContent);
+    } else if (profile.name) {
+      labelEl.textContent = `${profile.name} (Local)`;
+      labelEl.setAttribute("title", labelEl.textContent);
+    } else {
+      labelEl.textContent = "Local Session";
+    }
   }
+  syncDrawerProfileSummary();
 }
 
 function attachGlobalLogoutControls() {
@@ -133,6 +140,7 @@ function attachGlobalLogoutControls() {
   logoutHandlersAttached = true;
 
   const onTriggerLogout = () => {
+    closeNavDrawer({ immediate: true });
     const wasAuthed = authService.getState().isAuthenticated;
     performSafeSignOut(async () => {
       if (!wasAuthed) {
@@ -217,6 +225,7 @@ async function hydrateCloudSessionData(currentUserId = null) {
 }
 
 async function clearSignedOutSessionData({ clearHash = true } = {}) {
+  closeNavDrawer({ immediate: true });
   reminderService.stopScheduler();
   notificationService.onInAppReminder = null;
 
@@ -395,6 +404,7 @@ function showOnboardingFlow({
   const onboardingRoot = qs("#onboarding-root");
   const appShell = qs("#app-shell");
 
+  closeNavDrawer({ immediate: true });
   reminderService.stopScheduler();
 
   if (!onboardingRoot) {

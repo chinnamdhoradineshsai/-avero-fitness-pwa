@@ -5,6 +5,13 @@
 
 html {
   font-size: var(--root-font-size, 16px);
+  overflow-x: clip;
+}
+
+html.nav-drawer-open,
+body.nav-drawer-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
 }
 
 body {
@@ -17,7 +24,8 @@ body {
   letter-spacing: var(--body-letter-spacing, 0em);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   background-image: var(--app-bg-image, none);
   background-size: cover;
   background-position: center;
