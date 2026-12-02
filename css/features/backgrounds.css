@@ -37,7 +37,7 @@ body.avero-has-bg #app-shell {
 }
 
 body.avero-has-bg .card,
-body.avero-has-bg .app-sidebar,
+body.avero-has-bg .nav-drawer,
 body.avero-has-bg .bottom-nav,
 body.avero-has-bg .mobile-header {
   backdrop-filter: blur(10px);
